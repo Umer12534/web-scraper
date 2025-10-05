@@ -4,7 +4,7 @@ from selenium.webdriver.common.by import By
 import time
 
 driver = webdriver.Chrome()
-driver.get('https://pk.indeed.com/jobs?q=&l=Lahore')
+driver.get('https://pk.indeed.com/jobs?q=&l=islamabad')
 
 time.sleep(5)
 
@@ -27,14 +27,8 @@ for card in job_cards:
         location = card.find_element(By.CSS_SELECTOR, 'div[data-testid="text-location"]').text
     except:
         location = "N/A"
-
     data.append([job_title, company_name, location])
     df = pd.DataFrame(data, columns=["Job Title", "Company Name", "Location"])
     df.to_csv("jobs.csv", index=False, encoding="utf-8")
 
-    print("data is save jobs.csv")
-
-    # print("-------------")
-    # print(f"Job Title: {job_title}")
-    # print(f"Company: {company_name}")
-    # print(f"Location: {location}")
+print("data is save jobs.csv")
